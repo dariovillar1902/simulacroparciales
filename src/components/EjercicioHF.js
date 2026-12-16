@@ -165,10 +165,10 @@ export const EjercicioHF = () => {
         <div className='col-md-6'>
             {ejercicioSeleccionado &&
                 <div className='textoCondiciones'>
-                    <h5> Pastón de {ejercicioSeleccionado.dm3Paston} dm3 nominales </h5>
-                    {ejercicioSeleccionado.kgDeCementoPaston && <h5> para {ejercicioSeleccionado.kgDeCementoPaston} kg de cemento </h5>}
-                    <h5> PUV = {ejercicioSeleccionado.kgm3PUV} kg/m3 </h5>
-                    {ejercicioSeleccionado.litrosAguaNoUtilizada && <h5> No se utilizaron {ejercicioSeleccionado.litrosAguaNoUtilizada} l del agua teórica </h5>}
+                    <h3 className='h5'> Pastón de {ejercicioSeleccionado.dm3Paston} dm3 nominales </h3>
+                    {ejercicioSeleccionado.kgDeCementoPaston && <h3 className='h5'> para {ejercicioSeleccionado.kgDeCementoPaston} kg de cemento </h3>}
+                    <h3 className='h5'> PUV = {ejercicioSeleccionado.kgm3PUV} kg/m3 </h3>
+                    {ejercicioSeleccionado.litrosAguaNoUtilizada && <h3 className='h5'> No se utilizaron {ejercicioSeleccionado.litrosAguaNoUtilizada} l del agua teórica </h3>}
                 </div>
             }
 
@@ -233,7 +233,7 @@ export const EjercicioHF = () => {
             {ejercicioSeleccionado &&
                 ejercicioSeleccionado.kgDeCementoPaston &&
                 <div className='volumenPaston'>
-                    <h5> Volumen del pastón: </h5>
+                    <h3 className='h5'> Volumen del pastón: </h3>
                     <input
                         type="number"
                         className="form-control"
@@ -248,7 +248,7 @@ export const EjercicioHF = () => {
                     > Chequear respuesta </Button>
                 </div>}
             <div className='relacionAguaCemento'>
-                <h5> Relación agua / cemento: </h5>
+                <h3 className='h5'> Relación agua / cemento: </h3>
                 <input
                     type="number"
                     className="form-control"
@@ -263,7 +263,7 @@ export const EjercicioHF = () => {
                 > Chequear respuesta </Button>
             </div>
             <div className='contenidoAire'>
-                <h5> Contenido de aire: </h5>
+                <h3 className='h5'> Contenido de aire: </h3>
                 <input
                     type="number"
                     className="form-control"
@@ -278,7 +278,7 @@ export const EjercicioHF = () => {
                 > Chequear respuesta </Button>
             </div>
             <div className='dosificacionReal'>
-                <h5> Dosificación real para 1 m3: </h5>
+                <h3 className='h5'> Dosificación real para 1 m3: </h3>
                 <input
                     type="number"
                     className="form-control"

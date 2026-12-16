@@ -109,9 +109,6 @@ export const Puertos2PScreen = () => {
         <Col md={1}></Col>
         <Col md={10}>
           <Card
-            bg={"primary"}
-            key={"Primary"}
-            text={"white"}
             className="mb-2 mt-2"
           >
             <Card.Header>
@@ -312,13 +309,13 @@ export const Puertos2PScreen = () => {
       </Row>
       <Row className="mb-2 mt-2">
         <Col md={1}></Col>
-        <Col md={10} className="d-flex justify-content-around">
+        <Col md={10} className="marcadores">
           <Accordion>
             <Accordion.Item eventKey="0">
               <Accordion.Header>
                 <FontAwesomeIcon
                   icon={faCheck}
-                  style={{ color: "#3cc34c", marginRight: "10px" }}
+                  className="icono-marcador icono-correcta"
                 />{" "}
                 {" Correctas: " +
                   cantidadCorrectas.current +
@@ -346,7 +343,7 @@ export const Puertos2PScreen = () => {
               <Accordion.Header>
                 <FontAwesomeIcon
                   icon={faX}
-                  style={{ color: "#c33c3c", marginRight: "10px" }}
+                  className="icono-marcador icono-incorrecta"
                 />{" "}
                 {" Incorrectas: " +
                   cantidadIncorrectas.current +
@@ -375,7 +372,7 @@ export const Puertos2PScreen = () => {
                 {" "}
                 <FontAwesomeIcon
                   icon={faForward}
-                  style={{ color: "#3e3cc3", marginRight: "10px" }}
+                  className="icono-marcador icono-salteada"
                 />{" "}
                 {" Salteadas: " +
                   cantidadSkipeadas.current +

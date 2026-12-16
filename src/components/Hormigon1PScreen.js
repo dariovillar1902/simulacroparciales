@@ -6,20 +6,14 @@ import { VoFHE } from './VoFHE';
 import { VoFHF } from './VoFHF';
 
 export const Hormigon1PScreen = () => {
-    return <div className='container mt-5'>
-        <h1> Tecnología del Hormigón - 1° Parcial </h1>
-        <hr />
-        <h3> Hormigón Fresco - Ejercicio </h3>
-        <hr />
+    return <div className='vistas'>
+        <h2 className='titulo-vista'>Hormigón Fresco - Ejercicio</h2>
         <EjercicioHF />
-        <h3> Hormigón Fresco </h3>
-        <hr />
+        <h2 className='titulo-vista'>Hormigón Fresco</h2>
         <VoFHF />
-        <h3> Hormigón Endurecido </h3>
-        <hr />
+        <h2 className='titulo-vista'>Hormigón Endurecido</h2>
         <VoFHE />
-        <h3> Materiales Constituyentes </h3>
-        <hr />
+        <h2 className='titulo-vista'>Materiales Constituyentes</h2>
         <VoFConstituyentes />
     </div>;
 };
