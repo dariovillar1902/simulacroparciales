@@ -81,13 +81,8 @@ export const VoFMD = () => {
         <div className='col-md-1'></div>
         <div className='col-md-5'>
             <Card
-                bg={'primary'}
-                key={'Primary'}
-                text={'white'}
-                style={{ width: '20rem' }}
                 className="mb-2"
             >
-                <Card.Header>{preguntaSeleccionada && preguntaSeleccionada.unidad}</Card.Header>
                 <Card.Body>
                     <Card.Title>{preguntaSeleccionada && preguntaSeleccionada.pregunta} </Card.Title>
                     <Button variant="success" onClick={() => checkPregunta(preguntaSeleccionada, "V")} className="botonPregunta"> Verdadero </Button>
@@ -96,7 +91,7 @@ export const VoFMD = () => {
             </Card>
         </div>
         <div className='col-md-5'>
-            <h5> Correctas: {cantidadCorrectas.current} / {cantidadPreguntas.current} </h5>
+            <h3 className='h5'> Correctas: {cantidadCorrectas.current} / {cantidadPreguntas.current} </h3>
             <Accordion>
                 <Accordion.Item eventKey="0">
                     <Accordion.Header><b> Ver respuestas incorrectas </b></Accordion.Header>

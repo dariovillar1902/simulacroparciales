@@ -5,17 +5,12 @@ import { VoFHE2 } from './VoFHE2';
 import { VoFMD } from './VoFMD';
 
 export const Hormigon2PScreen = () => {
-    return <div className='container mt-5'>
-        <h1> Tecnología del Hormigón - 2° Parcial </h1>
-        <hr />
-        <h3> Materiales Constituyentes </h3>
-        <hr />
+    return <div className='vistas'>
+        <h2 className='titulo-vista'>Materiales Constituyentes</h2>
         <VoFConstituyentes2 />
-        <h3> Módulo de Deformación </h3>
-        <hr />
+        <h2 className='titulo-vista'>Módulo de Deformación</h2>
         <VoFMD />
-        <h3> Hormigón Endurecido </h3>
-        <hr />
+        <h2 className='titulo-vista'>Hormigón Endurecido</h2>
         <VoFHE2 />
     </div>;
 };

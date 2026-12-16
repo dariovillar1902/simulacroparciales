@@ -27,11 +27,7 @@ export const OrganizacionObraPracticaScreen = () => {
         <div className='row'>
             <div className='col-md-1'></div>
             <div className='col-md-10'>
-                <h2 className="text-center mt-3 mb-3">Práctica - Organización y Conducción de Obras</h2>
                 <Card
-                    bg={'light'}
-                    key={'Light'}
-                    text={'dark'}
                     className="mb-2 mt-2 shadow-sm"
                 >
                     <Card.Header className="d-flex justify-content-between align-items-center">

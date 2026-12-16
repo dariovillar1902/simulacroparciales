@@ -3,7 +3,7 @@ import "../styles/styles.scss";
 import bancoPreguntasFinalOrganizacionObra from '../data/bancoPreguntasFinalOrganizacionObra.json';
 import { Button, Card, Container, Row, Col } from 'react-bootstrap';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faPlay, faPause, faStop, faStepBackward, faStepForward, faVolumeUp } from '@fortawesome/free-solid-svg-icons';
+import { faPlay, faPause, faStop, faStepBackward, faStepForward, faVolumeUp, faRotateLeft, faCheck } from '@fortawesome/free-solid-svg-icons';
 
 export const OrganizacionObraFinalScreen = () => {
     const cantidadPreguntas = useRef(0);
@@ -170,21 +170,21 @@ export const OrganizacionObraFinalScreen = () => {
     };
 
     return (
-        <Container fluid className="p-4" style={{ backgroundColor: '#f0f2f5', minHeight: '100vh' }}>
+        <Container fluid className="p-4 player-screen">
             <Row className="justify-content-center">
                 <Col md={10} lg={8}>
-                    <Card className="shadow-lg border-0 rounded-lg overflow-hidden">
+                    <Card className="player-card">
                         {/* Audio Player Section */}
                         <div className="audio-player-container">
                             <div className="d-flex justify-content-between align-items-center mb-3">
-                                <h5 className="m-0 font-weight-bold">
-                                    <FontAwesomeIcon icon={faVolumeUp} className="mr-2" />
+                                <h2 className="player-titulo m-0">
+                                    <FontAwesomeIcon icon={faVolumeUp} className="me-2" aria-hidden="true" />
                                     Repaso de Audio
-                                </h5>
+                                </h2>
                                 <div className="d-flex align-items-center">
-                                    <span className="mr-2 small text-uppercase font-weight-bold" style={{ opacity: 0.8 }}>Velocidad</span>
+                                    <label htmlFor="speed-control" className="me-2 speed-label">Velocidad</label>
                                     <select
-                                        className="speed-control"
+                                        id="speed-control" className="speed-control"
                                         value={speechState.rate}
                                         onChange={handleSpeedChange}
                                     >
@@ -198,22 +198,22 @@ export const OrganizacionObraFinalScreen = () => {
                             </div>
 
                             <div className="text-center mb-2">
-                                <span className="badge badge-light px-3 py-2" style={{ opacity: 0.9, fontSize: '0.9rem' }}>
+                                <span className="player-count">
                                     Pregunta {speechState.currentIndex + 1} / {bancoPreguntasFinalOrganizacionObra.length}
                                 </span>
                             </div>
 
                             <div className="player-controls">
-                                <button className="control-btn" onClick={handlePrev} disabled={speechState.currentIndex === 0} title="Anterior">
+                                <button className="control-btn" onClick={handlePrev} disabled={speechState.currentIndex === 0} title="Anterior" aria-label="Anterior">
                                     <FontAwesomeIcon icon={faStepBackward} />
                                 </button>
-                                <button className="control-btn play-pause-btn" onClick={handlePlayPause} title={speechState.isPlaying && !speechState.isPaused ? "Pausar" : "Reproducir"}>
+                                <button className="control-btn play-pause-btn" onClick={handlePlayPause} title={speechState.isPlaying && !speechState.isPaused ? "Pausar" : "Reproducir"} aria-label={speechState.isPlaying && !speechState.isPaused ? "Pausar" : "Reproducir"}>
                                     <FontAwesomeIcon icon={speechState.isPlaying && !speechState.isPaused ? faPause : faPlay} />
                                 </button>
-                                <button className="control-btn" onClick={handleStop} title="Detener">
+                                <button className="control-btn" onClick={handleStop} title="Detener" aria-label="Detener">
                                     <FontAwesomeIcon icon={faStop} />
                                 </button>
-                                <button className="control-btn" onClick={handleNext} disabled={speechState.currentIndex === bancoPreguntasFinalOrganizacionObra.length - 1} title="Siguiente">
+                                <button className="control-btn" onClick={handleNext} disabled={speechState.currentIndex === bancoPreguntasFinalOrganizacionObra.length - 1} title="Siguiente" aria-label="Siguiente">
                                     <FontAwesomeIcon icon={faStepForward} />
                                 </button>
                             </div>
@@ -223,9 +223,9 @@ export const OrganizacionObraFinalScreen = () => {
                         <div className="question-card-body">
                             {/* Progress Bar */}
                             <div className="d-flex justify-content-between align-items-end mb-2">
-                                <h6 className="text-uppercase text-muted letter-spacing-2 m-0 font-weight-bold" style={{ fontSize: '0.8rem', letterSpacing: '2px' }}>
+                                <p className="progress-label m-0">
                                     Pregunta de Examen
-                                </h6>
+                                </p>
                                 <small className="text-muted font-weight-bold">Progreso: {Math.round(progress)}%</small>
                             </div>
                             <div className="progress-container mb-4">
@@ -262,14 +262,14 @@ export const OrganizacionObraFinalScreen = () => {
                                             className="confidence-btn btn-feedback-hard"
                                             onClick={() => handleDifficulty('hard')}
                                         >
-                                            <span className="d-block h5 m-0 mb-1">🤔</span>
+                                            <FontAwesomeIcon icon={faRotateLeft} className="me-2" aria-hidden="true" />
                                             Repasar
                                         </Button>
                                         <Button
                                             className="confidence-btn btn-feedback-easy"
                                             onClick={() => handleDifficulty('easy')}
                                         >
-                                            <span className="d-block h5 m-0 mb-1">✅</span>
+                                            <FontAwesomeIcon icon={faCheck} className="me-2" aria-hidden="true" />
                                             Dominada
                                         </Button>
                                     </>
@@ -277,7 +277,7 @@ export const OrganizacionObraFinalScreen = () => {
                             </div>
 
                             {mostrarRespuesta && (
-                                <div className="answer-text animate__animated animate__fadeIn" style={{ whiteSpace: 'pre-wrap' }}>
+                                <div className="answer-text" style={{ whiteSpace: 'pre-wrap' }}>
                                     <strong>Respuesta: </strong>
                                     {preguntaSeleccionada && "\n" + preguntaSeleccionada.respuesta}
                                 </div>

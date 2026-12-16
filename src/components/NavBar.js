@@ -1,136 +1,73 @@
 import React from 'react'
-import { NavLink } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 import { Dropdown } from 'react-bootstrap'
+import { examenes, examenPorRuta } from '../data/examenes'
+
+const ANIOS = ['1°', '2°', '3°', '4°', '5°']
+
+// Agrupa los exámenes por año y asignatura, en el orden del catálogo.
+const asignaturasDelAnio = (anio) => {
+    const grupos = []
+    Object.entries(examenes)
+        .filter(([, examen]) => examen.anio === anio)
+        .forEach(([ruta, examen]) => {
+            let grupo = grupos.find(g => g.asignatura === examen.asignatura)
+            if (!grupo) {
+                grupo = { asignatura: examen.asignatura, examenes: [] }
+                grupos.push(grupo)
+            }
+            grupo.examenes.push({ ruta, nombre: examen.examen })
+        })
+    return grupos
+}
 
 export const Navbar = () => {
+    const { pathname } = useLocation()
+    const anioActual = examenPorRuta(pathname)?.anio
+
     return (
-        <header className="d-flex justify-content-center py-3 navbar-dark bg-dark">
-            <ul className="nav nav-pills">
-                {/* 1° Año */}
-                <Dropdown className='botonDropdown'>
-                    <Dropdown.Toggle variant="secondary" id="dropdown-1">
-                        1° Año
-                    </Dropdown.Toggle>
-                    <Dropdown.Menu variant="dark">
-                        {/* Add items if needed */}
-                    </Dropdown.Menu>
-                </Dropdown>
-
-                {/* 2° Año */}
-                <Dropdown className='botonDropdown'>
-                    <Dropdown.Toggle variant="secondary" id="dropdown-2">
-                        2° Año
-                    </Dropdown.Toggle>
-                    <Dropdown.Menu variant="dark">
-                        {/* Add items if needed */}
-                    </Dropdown.Menu>
-                </Dropdown>
-
-                {/* 3° Año */}
-                <Dropdown className='botonDropdown'>
-                    <Dropdown.Toggle variant="secondary" id="dropdown-3">
-                        3° Año
-                    </Dropdown.Toggle>
-                    <Dropdown.Menu variant="dark">
-                        <Dropdown.Header className="text-light">Tecnología del Hormigón</Dropdown.Header>
-                        <Dropdown.Item>
-                            <NavLink to="/tdh/1P" className={({ isActive }) => 'dropdown-item' + (isActive ? ' active' : '')}>
-                                1° Parcial
-                            </NavLink>
-                        </Dropdown.Item>
-                        <Dropdown.Item>
-                            <NavLink to="/tdh/2P" className={({ isActive }) => 'dropdown-item' + (isActive ? ' active' : '')}>
-                                2° Parcial
-                            </NavLink>
-                        </Dropdown.Item>
-                        <Dropdown.Item>
-                            <NavLink to="/tdh/Coloquio" className={({ isActive }) => 'dropdown-item' + (isActive ? ' active' : '')}>
-                                Coloquio
-                            </NavLink>
-                        </Dropdown.Item>
-
-                        <Dropdown.Divider />
-                        <Dropdown.Header className="text-light">Hidráulica General y Aplicada</Dropdown.Header>
-                        <Dropdown.Item>
-                            <NavLink to="/hidraulica/final" className={({ isActive }) => 'dropdown-item' + (isActive ? ' active' : '')}>
-                                Final - Teoría
-                            </NavLink>
-                        </Dropdown.Item>
-                    </Dropdown.Menu>
-                </Dropdown>
-
-                {/* 4° Año */}
-                <Dropdown className='botonDropdown'>
-                    <Dropdown.Toggle variant="secondary" id="dropdown-4">
-                        4° Año
-                    </Dropdown.Toggle>
-                    <Dropdown.Menu variant="dark">
-                        {/* Add items if needed */}
-                    </Dropdown.Menu>
-                </Dropdown>
-
-                {/* 5° Año */}
-                <Dropdown className='botonDropdown'>
-                    <Dropdown.Toggle variant="secondary" id="dropdown-5">
-                        5° Año
-                    </Dropdown.Toggle>
-                    <Dropdown.Menu variant="dark">
-                        <Dropdown.Header className="text-light">Puertos y Vías Navegables</Dropdown.Header>
-                        <Dropdown.Item>
-                            <NavLink to="/pyvn/1P" className={({ isActive }) => 'dropdown-item' + (isActive ? ' active' : '')}>
-                                1° Parcial
-                            </NavLink>
-                        </Dropdown.Item>
-                        <Dropdown.Item>
-                            <NavLink to="/pyvn/2P" className={({ isActive }) => 'dropdown-item' + (isActive ? ' active' : '')}>
-                                2° Parcial
-                            </NavLink>
-                        </Dropdown.Item>
-                        <Dropdown.Item>
-                            <NavLink to="/pyvn/final" className={({ isActive }) => 'dropdown-item' + (isActive ? ' active' : '')}>
-                                Final
-                            </NavLink>
-                        </Dropdown.Item>
-
-                        <Dropdown.Divider />
-                        <Dropdown.Header className="text-light">Construcciones Metálicas y de Madera</Dropdown.Header>
-                        <Dropdown.Item>
-                            <NavLink to="/metalicas/final" className={({ isActive }) => 'dropdown-item' + (isActive ? ' active' : '')}>
-                                Final
-                            </NavLink>
-                        </Dropdown.Item>
-
-                        <Dropdown.Divider />
-                        <Dropdown.Header className="text-light">Ferrocarriles</Dropdown.Header>
-                        <Dropdown.Item>
-                            <NavLink to="/ferrocarriles/final" className={({ isActive }) => 'dropdown-item' + (isActive ? ' active' : '')}>
-                                Final
-                            </NavLink>
-                        </Dropdown.Item>
-
-                        <Dropdown.Divider />
-                        <Dropdown.Header className="text-light">Análisis Estructural 2</Dropdown.Header>
-                        <Dropdown.Item>
-                            <NavLink to="/ae2/final" className={({ isActive }) => 'dropdown-item' + (isActive ? ' active' : '')}>
-                                Final
-                            </NavLink>
-                        </Dropdown.Item>
-
-                        <Dropdown.Divider />
-                        <Dropdown.Header className="text-light">Organización y Conducción de Obras</Dropdown.Header>
-                        <Dropdown.Item>
-                            <NavLink to="/organizacion-obras/final-teoria" className={({ isActive }) => 'dropdown-item' + (isActive ? ' active' : '')}>
-                                Final - Teoría
-                            </NavLink>
-                        </Dropdown.Item>
-                        <Dropdown.Item>
-                            <NavLink to="/organizacion-obras/final-practica" className={({ isActive }) => 'dropdown-item' + (isActive ? ' active' : '')}>
-                                Final - Práctica
-                            </NavLink>
-                        </Dropdown.Item>
-                    </Dropdown.Menu>
-                </Dropdown>
-            </ul>
+        <header className="cabecera">
+            <a className="saltar-contenido" href="#contenido">Saltar al contenido</a>
+            <div className="container cabecera-fila">
+                <NavLink to="/" className="marca">Simulacro de Parcial</NavLink>
+                <nav aria-label="Exámenes por año">
+                    <ul className="nav anios">
+                        {ANIOS.map((anio, i) => {
+                            const grupos = asignaturasDelAnio(anio)
+                            return (
+                                <li key={anio}>
+                                    <Dropdown className='botonDropdown' align="end">
+                                        <Dropdown.Toggle
+                                            id={`dropdown-${i + 1}`}
+                                            className={anio === anioActual ? 'anio-actual' : undefined}
+                                        >
+                                            {anio} Año
+                                        </Dropdown.Toggle>
+                                        <Dropdown.Menu>
+                                            {grupos.length === 0 && (
+                                                <Dropdown.ItemText className="menu-vacio">
+                                                    Todavía no hay exámenes de este año.
+                                                </Dropdown.ItemText>
+                                            )}
+                                            {grupos.map((grupo, j) => (
+                                                <React.Fragment key={grupo.asignatura}>
+                                                    {j > 0 && <Dropdown.Divider />}
+                                                    <Dropdown.Header>{grupo.asignatura}</Dropdown.Header>
+                                                    {grupo.examenes.map(examen => (
+                                                        <Dropdown.Item key={examen.ruta} as={NavLink} to={examen.ruta}>
+                                                            {examen.nombre}
+                                                        </Dropdown.Item>
+                                                    ))}
+                                                </React.Fragment>
+                                            ))}
+                                        </Dropdown.Menu>
+                                    </Dropdown>
+                                </li>
+                            )
+                        })}
+                    </ul>
+                </nav>
+            </div>
         </header>
     )
 }

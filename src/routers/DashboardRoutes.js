@@ -4,6 +4,7 @@ import { Hormigon1PScreen } from '../components/Hormigon1PScreen';
 import { Hormigon2PScreen } from '../components/Hormigon2PScreen';
 import { HormigonColoquioScreen } from '../components/HormigonColoquioScreen';
 import { Navbar } from '../components/NavBar';
+import { Rotulo } from '../components/Rotulo';
 import { HidraulicaFinalScreen } from '../components/HidraulicaFinalScreen';
 import { Puertos1PScreen } from '../components/Puertos1PScreen';
 import { MetalicasFinalScreen } from '../components/MetalicasFinalScreen';
@@ -17,7 +18,8 @@ import { OrganizacionObraPracticaScreen } from '../components/OrganizacionObraPr
 export const DashboardRoutes = () => {
   return <>
     <Navbar />
-    <div className='container'>
+    <main className='container lamina' id='contenido'>
+      <Rotulo />
       <Routes>
         <Route path="/" element={<Hormigon1PScreen />} />
         <Route path="/tdh/1P" element={<Hormigon1PScreen />} />
@@ -33,6 +35,6 @@ export const DashboardRoutes = () => {
         <Route path='/organizacion-obras/final-teoria' element={<OrganizacionObraFinalScreen />} />
         <Route path='/organizacion-obras/final-practica' element={<OrganizacionObraPracticaScreen />} />
       </Routes>
-    </div>
+    </main>
   </>;
 };

@@ -32,9 +32,6 @@ export const MetalicasFinalScreen = () => {
             <div className='col-md-1'></div>
             <div className='col-md-10'>
                 <Card
-                    bg={'primary'}
-                    key={'Primary'}
-                    text={'white'}
                     className="mb-2 mt-2"
                 >
                     <Card.Header>{preguntaSeleccionada && preguntaSeleccionada.id}</Card.Header>
